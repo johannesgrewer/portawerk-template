@@ -37,7 +37,7 @@ import type { RateLimiter } from '@portawerk/forms/types';
    schadet ohne Bindung nicht. */
 export { FormularProtokoll } from '@portawerk/forms';
 import { handleRechtstexte, rechtstexteAktualisieren } from '@portawerk/rechtstexte';
-import { ereignisMelden, seitenaufrufMelden, trafficAdvice } from '@portawerk/messung';
+import { ereignisMelden, internSchalter, seitenaufrufMelden, trafficAdvice } from '@portawerk/messung';
 import { handleInstagram, instagramPflegen } from '@portawerk/instagram';
 import rechtstexteConfig from '../rechtstexte.config.mjs';
 import { mitApiHeadern, mitSicherheitsHeadern } from '../src/config/sicherheit';
@@ -119,7 +119,7 @@ export default {
     }
 
     // 2. Sperrt Googles Prefetch-Proxy, sonst blieben vorgeladene Seiten ungezaehlt.
-    const hinweis = trafficAdvice(anfrage);
+    const hinweis = trafficAdvice(anfrage) ?? internSchalter(anfrage);
     if (hinweis) return hinweis;
 
     // 3. Kontaktformular
