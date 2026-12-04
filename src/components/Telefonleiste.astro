@@ -78,9 +78,11 @@ import { site } from '../config/site';
 </style>
 
 <style is:global>
+  /* :has() because Astro bundles this stylesheet even when the bar is not
+     rendered (notdienst off), which left a 60px white strip under the footer */
   @media (max-width: 899px) {
-    body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
-    html { scroll-padding-bottom: 76px; }
+    body:has(.pw-telefonleiste) { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+    html:has(.pw-telefonleiste) { scroll-padding-bottom: 76px; }
   }
 </style>
 
